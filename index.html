@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Months of Us ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --primary: #ff4d6d;
+            --night-sky: #0b0d17;
+            --star-color: #ffffff;
+            --accent: #ff758f;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at bottom, #1b2735 0%, #090a0f 100%);
+            color: #fff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .moon {
+            position: fixed;
+            top: 50px;
+            right: 50px;
+            width: 80px;
+            height: 80px;
+            background: #fefcd7;
+            border-radius: 50%;
+            box-shadow: 0 0 40px 10px rgba(254, 252, 215, 0.4);
+            z-index: 1;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 0 30px rgba(255, 77, 109, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            min-height: 450px;
+        }
+
+        .progress-bar {
+            width: 100%; height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        #progress {
+            width: 0%; height: 100%;
+            background: var(--primary);
+            border-radius: 10px;
+            transition: width 0.5s;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .step { display: none; animation: slideIn 0.6s ease-out; }
+        .step.active { display: block; }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--primary); font-size: 2.5rem; margin: 0 0 15px 0; text-shadow: 0 0 10px rgba(255, 77, 109, 0.5); }
+        p { font-size: 1.1rem; line-height: 1.6; color: #ffe5ec; }
+
+        .btn-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 25px; position: relative; height: 180px;}
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .btn:hover { background: var(--accent); transform: translateY(-2px); }
+
+        .runaway { 
+            position: absolute !important; 
+            background: rgba(255, 255, 255, 0.2) !important; 
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: 0.15s ease !important;
+            width: fit-content;
+            padding: 10px 20px !important;
+        }
+
+        .name-writing {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--primary);
+            height: 80px;
+            margin: 20px 0;
+            text-shadow: 0 0 20px var(--primary);
+        }
+
+        .letter-content {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 77, 109, 0.3);
+            color: #fff0f3;
+            font-size: 0.95rem;
+        }
+
+        .emoji-particle {
+            position: fixed;
+            pointer-events: none;
+            animation: floatUp 3s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes slideIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; transform: scale(1.2); }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .gift-box { font-size: 100px; cursor: pointer; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+<div class="stars-container" id="stars"></div>
+<div class="moon"></div>
+
+<div class="container" id="main-box">
+    <div class="progress-bar"><div id="progress"></div></div>
+
+    <div class="step active" id="step1">
+        <h1>Hi My Love... ❤️</h1>
+        <p>I built a small galaxy just for you. Happy 5 Months. Ready to enter our world?</p>
+        <button class="btn" onclick="nextStep(2, true)">Enter ✨</button>
+    </div>
+
+    <div class="step" id="step2">
+        <h1>Q1: When life gets heavy, what do I want you to remember?</h1>
+        <div class="btn-grid">
+            <button class="btn" onclick="nextStep(3, true)">That Arshu is always by my side to carry the weight and Arshu will never leave my side and he is always there for me and he will make things right hes mine and only mine</button>
+            <button class="btn runaway" onmouseover="annoy(this)">That I have to deal with it alone</button>
+        </div>
+    </div>
+
+    <div class="step" id="step3">
+        <h1>Q2: Who is the most beautiful star in this galaxy?</h1>
+        <div class="btn-grid">
+            <button class="btn" onclick="nextStep(4, true)">Shaniya kuchuuu puchuuuuuuuuuuu (Sanuuuuuuuu Babu) ❤️</button>
+            <button class="btn runaway" onmouseover="annoy(this)">A rock in space</button>
+        </div>
+    </div>
+
+    <div class="step" id="step4">
+        <h1>Q3: If you feel insecure, what is the truth?</h1>
+        <div class="btn-grid">
+            <button class="btn" onclick="nextStep(5, true)">I only have eyes for you, forever you are my everything i can do anything for you you are the love of my life and you are the sweetest bestest prettiest loveliest and perfect girl in this entire world in my eyes</button>
+            <button class="btn runaway" onmouseover="annoy(this)">just hide😒😒😒😒😒😒😒😒😒</button>
+        </div>
+    </div>
+
+    <div class="step" id="step5">
+        <h1>Q4: What is my favorite sound in the world?</h1>
+        <div class="btn-grid">
+            <button class="btn" onclick="nextStep(6, true)">Your voice and your laugh (ofcourse Your Farts too)</button>
+            <button class="btn runaway" onmouseover="annoy(this)">Your Farts</button>
+        </div>
+    </div>
+
+    <div class="step" id="step6">
+        <h1>Q5: How long do I want to stay with you?</h1>
+        <div class="btn-grid">
+            <button class="btn" onclick="nextStep(7, true)">Until my last breath and beyond</button>
+            <button class="btn runaway" onmouseover="annoy(this)">😒😒😒😒😒😒😒😒</button>
+        </div>
+    </div>
+
+    <div class="step" id="step7">
+        <h1>Q6: What happens when we finally meet?</h1>
+        <div class="btn-grid">
+            <button class="btn" onclick="nextStep(8, true)">Kissing and Hugging for hours, Chhoti shaadi and making so many memories and spending whoole time with me</button>
+            <button class="btn runaway" onmouseover="annoy(this)">A formal handshake</button>
+        </div>
+    </div>
+
+    <div class="step" id="step8">
+        <h1>Q7: Who is the luckiest man alive?</h1>
+        <div class="btn-grid">
+            <button class="btn" onclick="nextStep(9, true)">Adarsh (because he has Shaniya)</button>
+            <button class="btn runaway" onmouseover="annoy(this)">No one</button>
+        </div>
+    </div>
+
+    <div class="step" id="step9">
+        <h1>Q8: Do you believe our love is strong?</h1>
+        <div class="btn-grid">
+            <button class="btn" onclick="nextStep(10, true)">Yes, nothing can break our love its very pure and true we are literally made for each other Arshuuuuuuuuu</button>
+            <button class="btn runaway" onmouseover="annoy(this)">Distance is too much for us</button>
+        </div>
+    </div>
+
+    <div class="step" id="step10">
+        <h1>Q9: Do you promise to never let go?</h1>
+        <div class="btn-grid">
+            <button class="btn" onclick="nextStep(11, true)">I promise, Always and Forever</button>
+            <button class="btn runaway" onmouseover="annoy(this)">Jaana Nigga</button>
+        </div>
+    </div>
+
+    <div class="step" id="step11">
+        <h1>Q10: Are you ready to see your 5-month gift?</h1>
+        <div class="btn-grid">
+            <button class="btn" onclick="nextStep(12, true)">YES! SHOW ME ❤️</button>
+        </div>
+    </div>
+
+    <div class="step" id="step12">
+        <h1>Your 5-Month Gift 🎁</h1>
+        <div class="gift-box" onclick="revealFinal()">🎁</div>
+    </div>
+
+    <div class="step" id="step13">
+        <div class="name-writing" id="name-display"></div>
+        <div class="letter-content">
+            <p>My Dearest Loveliest Sweetest and Bestest <strong>Sanuuuuu babuuuuuuu</strong>,</p>
+            <p>Happy 5th monthversary shanuuuuuuuuuuu. In a galaxy full of stars, you're the only one I see. My heart chose you, and it keeps choosing you every single day.</p>
+            <p>I know the distance is hard, but my <strong>intentions</strong> are forever: I am working for <i>us</i>. Everything I do is to make you happy. You are my everything.</p>
+            <p>Dont be afraid, I'm here for you always ❤️. Your Arshu is always by your side.</p>
+            <p>My Baby, My shanuu, My rasmalai, My cupcake, My muffin, My darling, My wife, The love of my life, My jaaanuuu, My kuchu puchu, My angel, My Malkin,  My soulmate, Blessing from god. My everything.</p>
+            <p><strong>I love you more than yesterday, but less than tomorrow.</strong></p>
+            <p>Forever and always,<br><strong>Adarsh (Arshuuuuuuu)</strong></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Create Stars
+    const starContainer = document.getElementById('stars');
+    for (let i = 0; i < 150; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 'px';
+        star.style.width = size;
+        star.style.height = size;
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.top = Math.random() * 100 + 'vh';
+        star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+        starContainer.appendChild(star);
+    }
+
+    let currentStep = 1;
+    const totalSteps = 13;
+    const celebration = ['💖', '❤️', '😘', '🌸', '✨', '😘', '🌹'];
+
+    function nextStep(step, correct) {
+        if(correct) {
+            for(let i=0; i<40; i++) setTimeout(spawn, i * 30);
+        }
+        document.getElementById('step' + currentStep).classList.remove('active');
+        currentStep = step;
+        document.getElementById('step' + step).classList.add('active');
+        document.getElementById('progress').style.width = (step / totalSteps * 100) + '%';
+    }
+
+    function annoy(btn) {
+        spawn('😭');
+        const container = document.getElementById('main-box');
+        const padding = 30;
+        
+        // Calculate max boundaries within the container box
+        const maxX = container.clientWidth - btn.clientWidth - padding;
+        const maxY = container.clientHeight - btn.clientHeight - padding;
+        
+        // Pick a random spot inside the container
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+        
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+        
+    }
+
+    function spawn(emoji) {
+        const p = document.createElement('div');
+        p.className = 'emoji-particle';
+        p.innerText = emoji || celebration[Math.floor(Math.random() * celebration.length)];
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.bottom = '-10vh';
+        p.style.fontSize = (Math.random() * 30 + 20) + 'px';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3000);
+    }
+
+    function revealFinal() {
+        nextStep(13, true);
+        const name = "Shaniya";
+        let i = 0;
+        const interval = setInterval(() => {
+            document.getElementById('name-display').innerText += name[i];
+            spawn(); 
+            i++;
+            if(i >= name.length) {
+                clearInterval(interval);
+                setInterval(spawn, 400); 
+            }
+        }, 500);
+    }
+</script>
+
+</body>
+</html>
